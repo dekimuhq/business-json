@@ -30,7 +30,7 @@ concurrency:
 jobs:
   ci:
     if: github.ref == 'refs/heads/main'
-    uses: ./.github/workflows/ci.yml
+    uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository] local reusable workflow of this repo
 
   build:
     needs: ci
