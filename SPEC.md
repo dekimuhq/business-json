@@ -128,7 +128,7 @@ The verifier serves the record at the document's `binding` URL. It conforms to [
 
 All times are RFC 3339 UTC with a `Z` suffix. Every base64url value MUST be the canonical encoding of its bytes: no padding, and spare bits zero.
 
-`level: "authority"` and the `authority` object name the kind of evidence, a qualified certificate whose subject is the legal person. They do not mean that any authority has endorsed the business. A binding is not an EU Digital Identity Wallet attestation, not an electronic attestation of attributes, and not a qualified trust service: the only qualified element is the certificate the business already holds, and the verifier's record is an ordinary signed statement.
+`level: "authority"` and the `authority` object name the kind of evidence, a qualified certificate whose subject is the legal person. They do not mean that any authority has endorsed the business. A binding is not an EU Digital Identity Wallet attestation, not an electronic attestation of attributes, and not a qualified trust service: any qualified status attaches to the certificate the business holds, and the verifier's record is an ordinary signed statement.
 
 ### Verifier metadata
 
