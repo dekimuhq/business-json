@@ -47,7 +47,7 @@ Node ≥ 20. Runtime dependency: `zod` 4.
 
 ## What a result means
 
-A **bound** result means: the holder of VAT number X, whose qualified certificate names it Y, controls this domain, according to verifier V. It does not mean the business is honest, solvent or safe to pay. Don't present it as "safe", "scam-proof" or "guaranteed".
+A **bound** result means: the holder of VAT number X, whose qualified certificate names it Y, controls this domain, according to verifier V. It does not mean the business is honest, solvent or safe to pay. Don't present it as "safe", "scam-proof" or "guaranteed". It is not an EUDI wallet attestation, an electronic attestation of attributes or a qualified trust service; only the certificate you already hold is qualified.
 
 ## License
 
