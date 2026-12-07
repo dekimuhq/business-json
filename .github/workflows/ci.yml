@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 22 = the oldest maintained line our `engines` range allows; 24 = current LTS.
-        node: ['22', '24']
+        # 22 = the oldest maintained line our `engines` range allows; 26 = current LTS.
+        node: ['22', '26']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
