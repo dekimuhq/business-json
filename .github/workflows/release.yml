@@ -9,7 +9,8 @@ name: release · publish to public npm
 # Auth: a repo created after 2026-07-15 gets GitHub's immutable OIDC subject,
 # which npm's token exchange rejects (npm/cli#9969), so trusted publishing
 # cannot work yet. The publish uses a short-lived granular token in
-# NPM_BOOTSTRAP_TOKEN on the `release` environment — scoped to this package,
+# NPM_BOOTSTRAP_TOKEN on the `release` environment — stage-only (the version is
+# staged; a maintainer approves it with 2FA), scoped to this package,
 # 1-day expiry, deleted after each run
 # (knowledge/public-lib-embargoed-release.md § npmjs auth). id-token stays for
 # provenance.
@@ -88,4 +89,5 @@ jobs:
           [ -n "$NODE_AUTH_TOKEN" ] || { echo "::error::NPM_BOOTSTRAP_TOKEN is not set on the release environment"; exit 1; }
           set -- *.tgz
           [ "$#" -eq 1 ] || { echo "::error::expected exactly one tarball, got $#"; exit 1; }
-          npm publish "$1" --access public --provenance --ignore-scripts
+          npm stage publish "$1" --access public --provenance --ignore-scripts
+          echo "Staged. Approve it with 2FA: npmjs.com → Staged Packages." >> "$GITHUB_STEP_SUMMARY"
